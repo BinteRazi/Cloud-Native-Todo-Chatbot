@@ -1,48 +1,41 @@
-# Todo Frontend Application
+# Cloud-Native Todo Chatbot Frontend
 
-This is a premium Todo application frontend built with Next.js 16+, TypeScript, and Tailwind CSS following elite design standards.
+This is the frontend for the Cloud-Native Todo Chatbot application built with Next.js.
 
-## Getting Started
+## Overview
 
-First, install the dependencies:
+The frontend provides a user-friendly interface for:
+- Task management
+- AI-powered chatbot assistance
+- Real-time task updates
+- Responsive design for all devices
 
+## Tech Stack
+
+- **Framework**: Next.js 14+
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **UI Components**: Radix UI / Shadcn UI
+- **State Management**: React Hooks
+
+## Features
+
+- Interactive chatbot interface
+- Task creation and management
+- Real-time updates
+- Dark/light mode support
+- Responsive design
+
+## Setup
+
+1. Install dependencies:
 ```bash
 npm install
 ```
 
-Then, run the development server:
-
+2. Run the development server:
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Required Dependencies
-
-The application uses the following key dependencies:
-- Next.js 16+ with App Router
-- TypeScript
-- Tailwind CSS with shadcn/ui components
-- Framer Motion for animations
-- Lucide React for icons
-- Radix UI primitives for accessible components
-- Next Themes for dark mode support
-
-## Features
-
-- Premium, professional UI with minimal, spacious design
-- Responsive layout with collapsible sidebar for mobile
-- Task management with smooth animations
-- Light/dark mode support
-- Keyboard shortcuts
-- Accessible components
-
-## Learn More
-
-To learn more about the technologies used in this application, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs)
-- [Learn Next.js](https://nextjs.org/learn)
-- [Tailwind CSS](https://tailwindcss.com/docs)
-- [shadcn/ui](https://ui.shadcn.com/)
+The application will be available at http://localhost:3000
