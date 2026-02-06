@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find . -name \"*.py\" -exec grep -l \"get_current_user_id\" {} ;)"
+    ]
+  }
+}

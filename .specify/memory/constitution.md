@@ -1,14 +1,14 @@
 <!-- SYNC IMPACT REPORT:
-Version change: 1.1.0 → 1.2.0
-Modified principles: II. Authentication & Security (expanded to cover AI agent access), III. Fixed API Contract (added AI agent endpoints)
-Added sections: VII. AI Agent Integration, VIII. Natural Language Processing Standards
+Version change: 1.2.0 → 1.3.0
+Modified principles: I. Monorepo Structure (expanded to include containerization artifacts), II. Authentication & Security (expanded to cover Kubernetes secrets), III. Fixed API Contract (maintained for containerized services)
+Added sections: IX. Containerization & AI Tools, X. Kubernetes Deployment Standards, XI. DevOps & Infrastructure as Code
 Removed sections: None
 Templates requiring updates: ⚠ pending - .specify/templates/plan-template.md, .specify/templates/spec-template.md, .specify/templates/tasks-template.md
 Follow-up TODOs: None
 -->
 
 # hackathon-todo Constitution
-<!-- Phase II - Full-Stack Web Application with AI Agent Integration -->
+<!-- Phase IV - Local Kubernetes Deployment with AI-Assisted Infrastructure -->
 
 ## Core Principles
 
@@ -18,7 +18,10 @@ Frontend and backend code must be organized in a strict monorepo structure:
 - frontend/ → Next.js 16+ App Router + TypeScript + Tailwind
 - backend/ → FastAPI + SQLModel + Python 3.11+
 - specs/ → All specifications (features, api, database, ui)
-- .spec-kit/ → Spec-Kit configuration
+- .specify/ → Spec-Kit configuration and templates
+- Dockerfile* → Containerization artifacts for each service
+- helm/ → Kubernetes Helm charts and values
+- k8s/ → Kubernetes manifests (when not using Helm)
 <!-- This ensures unified version control, easier collaboration, and consistent deployment -->
 
 ### II. Authentication & Security (NON-NEGOTIABLE)
@@ -32,6 +35,8 @@ Authentication and security must follow these mandatory requirements:
 - NEVER return or allow modification of another user's tasks
 - AI Agent endpoints must also verify JWT and enforce same user isolation
 - AI Agent must maintain conversation context only for authenticated user
+- Kubernetes Secrets must be used to store sensitive data like API keys and database credentials
+- Containerized applications must not expose secrets in environment variables or logs
 <!-- This prevents cross-user data access and ensures proper authentication -->
 
 ### III. Fixed API Contract
@@ -96,6 +101,42 @@ Natural language processing must meet these standards:
 - Support complex natural language queries with multiple parameters
 <!-- This ensures reliable and user-friendly AI interactions -->
 
+### IX. Containerization & AI Tools (MANDATORY)
+<!-- Defines containerization standards and AI-assisted development practices -->
+Containerization and AI-assisted infrastructure development must follow these requirements:
+- Use Gordon (docker ai) for Dockerfile generation, building, tagging, and pushing images
+- Dockerfiles must be generated via AI tools, not written manually
+- Each service (frontend, backend, AI agent) must have its own container image
+- Image tags must follow semantic versioning (vX.Y.Z) or git commit hashes
+- Use AI tools for docker-compose.yml generation when needed for local development
+- All containerization artifacts must be reproducible and deterministic
+<!-- This ensures consistent containerization practices and leverages AI for infrastructure -->
+
+### X. Kubernetes Deployment Standards
+<!-- Defines Kubernetes deployment requirements for local Minikube cluster -->
+Kubernetes deployments must follow these mandatory requirements:
+- Deploy to local Minikube cluster only (no cloud providers - AWS/GCP/Azure forbidden)
+- Use Docker Desktop or Minikube's built-in Docker driver
+- Create separate Deployments and Services for frontend and backend
+- Use Kubernetes Secrets to inject Cohere API key and other sensitive data into pods
+- Expose frontend service via LoadBalancer or NodePort for external access from Minikube
+- Use Helm charts for deployment (manually written charts are forbidden - use AI tools to generate)
+- Stateful deployments are forbidden - use stateless demos with emptyDir or in-memory storage
+- Helm charts must be parameterized and reusable with configurable values
+<!-- This ensures consistent Kubernetes deployment practices and local-first approach -->
+
+### XI. DevOps & Infrastructure as Code
+<!-- Defines infrastructure automation and deployment practices -->
+Infrastructure as Code must follow these principles:
+- Use Helm charts for packaging and deploying applications to Kubernetes
+- Generate Helm charts using AI tools (Gordon, kubectl-ai, kagent), not manually
+- Use kubectl-ai for generating Kubernetes commands for deployments, services, scaling, and troubleshooting
+- Use kagent for cluster health checks, optimization, and debugging
+- Implement Agentic Dev Stack workflow: Spec → Plan → Tasks → Implementation via AI tools
+- Use parameterized Helm values files for environment-specific configurations
+- Implement proper service discovery between frontend and backend in Kubernetes
+<!-- This ensures automated, reproducible, and AI-assisted infrastructure management -->
+
 ## Technology Stack Requirements
 <!-- Specifies approved technologies and forbidden alternatives -->
 
@@ -108,8 +149,17 @@ Forbidden: Do NOT use CSS modules / styled-components, avoid client components u
 AI Agent: Cohere API for natural language processing and tool calling
 Forbidden: Do NOT bypass authentication for AI endpoints, do not allow cross-user data access via AI
 
-Security: Better Auth + JWT tokens with BETTER_AUTH_SECRET environment variable
-Forbidden: Do NOT bypass authentication requirements or allow cross-user access
+Containerization: Docker with AI-assisted Dockerfile generation via Gordon
+Forbidden: Do NOT write Dockerfiles manually, do not use unsupported base images
+
+Kubernetes: Minikube for local deployment with Helm charts generated by AI tools
+Forbidden: Do NOT deploy to cloud providers, do not write Helm charts manually, do not use stateful deployments
+
+Security: Better Auth + JWT tokens with BETTER_AUTH_SECRET environment variable stored in Kubernetes Secrets
+Forbidden: Do NOT bypass authentication requirements or allow cross-user access, do not expose secrets in plain text
+
+AI Tools: Gordon (docker ai), kubectl-ai, kagent for infrastructure automation
+Forbidden: Do NOT rely solely on manual configuration, do not ignore AI-assisted tools when available
 
 ## Development Workflow
 <!-- Defines the mandatory development process -->
@@ -121,6 +171,9 @@ Forbidden: Do NOT bypass authentication requirements or allow cross-user access
 5. Responsive Design: Ensure mobile responsiveness using Tailwind CSS
 6. Security Compliance: Verify all endpoints properly authenticate and authorize
 7. AI Agent Integration: Implement AI agent functionality with proper tool integration and user isolation
+8. Containerization: Use Gordon to generate Dockerfiles for all services
+9. Kubernetes Deployment: Use AI tools to generate Helm charts and deploy to Minikube
+10. Infrastructure Validation: Verify all Kubernetes resources are properly configured and secured
 
 ## Governance
 <!-- Constitution governs all development activities -->
@@ -130,5 +183,6 @@ Amendments require explicit documentation, approval, and migration plan when app
 All pull requests and reviews must verify constitutional compliance before merging.
 Complexity must be justified against simpler alternatives before implementation.
 Use specifications in the specs/ directory for detailed feature development guidance.
+Containerization and Kubernetes deployment must leverage AI tools as specified in the principles.
 
-**Version**: 1.2.0 | **Ratified**: 2026-01-14 | **Last Amended**: 2026-01-16
+**Version**: 1.3.0 | **Ratified**: 2026-01-14 | **Last Amended**: 2026-01-29

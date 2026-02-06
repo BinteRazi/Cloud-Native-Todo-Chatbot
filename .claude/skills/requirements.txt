@@ -1,0 +1,2 @@
+# Requirements for Docker and Kubernetes Skills
+PyYAML>=6.0

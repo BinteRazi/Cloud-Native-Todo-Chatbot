@@ -69,3 +69,24 @@ frontend/.next/
 frontend/dist/
 frontend/build/
 frontend/coverage/
+
+# Kubernetes
+*.secret.yaml
+secrets/
+.kube/
+kubeconfig*
+
+# Minikube
+.minikube/
+minikube-*.iso
+*.ovf
+*.vmdk
+*.qcow2
+*.raw
+*.vdi
+*.vhd
+*.vhdx
+
+# Docker
+Dockerfile*
+*.dockerignore

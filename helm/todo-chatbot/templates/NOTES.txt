@@ -1,0 +1,29 @@
+Todo Chatbot Application has been deployed successfully!
+
+Frontend Service: {{ include "todo-chatbot.fullname" . }}-frontend
+Backend Service: {{ include "todo-chatbot.fullname" . }}-backend
+
+To access the frontend service:
+{{- if contains "LoadBalancer" .Values.frontend.service.type }}
+  NOTE: It may take a few minutes for the LoadBalancer IP to be available.
+  Watch the status with: kubectl get svc --namespace {{ .Release.Namespace }} -w {{ include "todo-chatbot.fullname" . }}-frontend
+
+  export SERVICE_IP=$(kubectl get svc --namespace {{ .Release.Namespace }} {{ include "todo-chatbot.fullname" . }}-frontend --template "{{"{{ range (index .status.loadBalancer.ingress 0) }}{{.}}{{ end }}"}}")
+  echo http://$SERVICE_IP:{{ .Values.frontend.service.port }}
+{{- else if contains "NodePort" .Values.frontend.service.type }}
+  export NODE_PORT=$(kubectl get --namespace {{ .Release.Namespace }} -o jsonpath="{.spec.ports[0].nodePort}" services {{ include "todo-chatbot.fullname" . }}-frontend)
+  export NODE_IP=$(kubectl get nodes --namespace {{ .Release.Namespace }} -o jsonpath="{.items[0].status.addresses[0].address}")
+  echo http://$NODE_IP:$NODE_PORT
+{{- else if contains "ClusterIP" .Values.frontend.service.type }}
+  export POD_NAME=$(kubectl get pods --namespace {{ .Release.Namespace }} -l "app=todo-frontend" -o jsonpath="{.items[0].metadata.name}")
+  export CONTAINER_PORT=$(kubectl get pod --namespace {{ .Release.Namespace }} $POD_NAME -o jsonpath="{.spec.containers[0].ports[0].containerPort}")
+  echo "Visit http://127.0.0.1:8080 to use your application"
+  kubectl --namespace {{ .Release.Namespace }} port-forward $POD_NAME 8080:$CONTAINER_PORT
+{{- end }}
+
+Backend API is available at: http://{{ include "todo-chatbot.fullname" . }}-backend:{{ .Values.backend.service.port }}
+
+Configuration:
+- Frontend replicas: {{ .Values.frontend.replicaCount }}
+- Backend replicas: {{ .Values.backend.replicaCount }}
+- Secrets configured: {{- if .Values.secrets.cohereApiKey }} Yes {{- else }} No (please provide values) {{- end }}

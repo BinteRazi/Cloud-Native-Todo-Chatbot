@@ -1,14 +1,20 @@
+import sys
+import os
+# Add the backend root directory to the path to allow imports
+backend_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+sys.path.append(backend_root)
+
 from typing import Dict, Any, List
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from pydantic import BaseModel
 import uuid
 from datetime import datetime, timedelta
 
-from ...dependencies import get_current_user_id
-from ...database import get_session
-from ...models.conversation import Conversation, Message
-from ...schemas.conversation import ConversationCreate, MessageCreate, ConversationRead
-from ...lib.cohere_client import cohere_service
+from dependencies import get_current_user
+from models import get_session
+from app.models.conversation import Conversation, Message
+from app.schemas.conversation import ConversationCreate, MessageCreate, ConversationRead
+from app.lib.cohere_client import cohere_service
 
 router = APIRouter(prefix="/agent", tags=["agent"])
 
@@ -177,9 +183,10 @@ class ChatResponse(BaseModel):
 @router.post("/chat", response_model=ChatResponse)
 async def chat_with_agent(
     request: ChatRequest,
-    user_id: str = Depends(get_current_user_id),
+    current_user: dict = Depends(get_current_user),
     db_session=Depends(get_session)
 ):
+    user_id = current_user.get("sub")
     """
     Chat with the AI agent that can manage tasks using natural language
     """
@@ -285,9 +292,10 @@ class ConversationsResponse(BaseModel):
 
 @router.get("/conversations", response_model=ConversationsResponse)
 async def get_recent_conversations(
-    user_id: str = Depends(get_current_user_id),
+    current_user: dict = Depends(get_current_user),
     db_session=Depends(get_session)
 ):
+    user_id = current_user.get("sub")
     """
     Get user's recent conversations (within 30-day retention period)
     """
@@ -330,9 +338,10 @@ async def get_recent_conversations(
 @router.delete("/conversations/{conversation_id}")
 async def delete_conversation(
     conversation_id: str,
-    user_id: str = Depends(get_current_user_id),
+    current_user: dict = Depends(get_current_user),
     db_session=Depends(get_session)
 ):
+    user_id = current_user.get("sub")
     """
     Delete a specific conversation and all its messages
     """
